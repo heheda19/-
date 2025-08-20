@@ -63,26 +63,11 @@ model_ft.classifier = nn.Linear(num_ftrs, 30)
 model_ft = model_ft.to(torch.device("cuda:0" if torch.cuda.is_available() else "cpu"))
 
 
-# 加载 VGG19 预训练模型
-# model_ft = models.vgg19(pretrained=True)
-# # 获取 VGG19 最后一层全连接层的输入特征数
-# num_ftrs = model_ft.classifier[6].in_features
-#
-# # 修改分类器的最后一层全连接层为适应30个类别
-# model_ft.classifier[6] = nn.Linear(num_ftrs, 30)
-#
-# # 将模型转移到 GPU（如果可用）
-# device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
-# model_ft = model_ft.to(device)
 
 criterion = nn.CrossEntropyLoss()
 optimizer_ft = optim.Adam(model_ft.parameters(), lr=0.00005, weight_decay=0.0005)
 
-# optimizer_ft：绑定的优化器（上一行定义的 Adam）。
-# mode='min'：监控的指标（如验证损失）需最小化。
-# factor=0.3：学习率缩放因子（新学习率 = 当前学习率 × 0.3）。
-# patience=3：若连续 3 个 epoch 验证损失未改善，则触发学习率衰减。
-# verbose=True：每次调整学习率时输出日志信息
+
 exp_lr_scheduler = optim.lr_scheduler.ReduceLROnPlateau(optimizer_ft, mode='min', factor=0.3, patience=3, verbose=True)
 
 
@@ -116,14 +101,8 @@ def load_checkpoint(model, optimizer, scheduler, filename):
     return checkpoint['epoch']
 
 
-# checkpoint_dir = '../'
-# checkpoint_path = find_latest_checkpoint(checkpoint_dir)
+
 start_epoch = 0
-# if checkpoint_path and os.path.exists(checkpoint_path):
-#     start_epoch = load_checkpoint(model_ft, optimizer_ft, exp_lr_scheduler, checkpoint_path) + 1
-#     print(f"Resuming training from epoch {start_epoch}")
-# else:
-#     print("No checkpoint found, starting training from scratch")
 
 
 def train_model(model, criterion, optimizer, scheduler, num_epochs, start_epoch,

@@ -8,7 +8,6 @@ from torchvision import transforms, models, datasets
 from danaapp.attacks.danaapp import DANAAPP
 import numpy as np
 import matplotlib.pyplot as plt
-from danaapp.loader import Normalize
 
 # 设置设备
 device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
